@@ -1,0 +1,31 @@
+name: Reusable Security Scan
+
+on:
+  workflow_call:
+
+jobs:
+  semgrep-sast:
+    name: Semgrep (백도어·악성코드 정적 분석)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@v4
+      - name: Semgrep 정적 분석 실행
+        run: semgrep scan --config auto --error
+
+  trivy-scan:
+    name: Trivy (시크릿·취약점 검사)
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@v4
+      - name: Trivy 파일시스템 및 시크릿 스캔
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret,misconfig'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
