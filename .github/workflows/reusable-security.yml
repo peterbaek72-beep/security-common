@@ -13,7 +13,7 @@ jobs:
       - name: 코드 체크아웃
         uses: actions/checkout@v4
       - name: Semgrep 정적 분석 실행
-    run: semgrep scan --config auto --severity ERROR --error
+        run: semgrep scan --config auto --severity ERROR --error
 
   trivy-scan:
     name: Trivy (시크릿·취약점 검사)
